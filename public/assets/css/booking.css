@@ -27,3 +27,13 @@
 .guests{width:140px}
 #avst{margin:0 0 12px}
 #ok{flex-basis:100%}
+
+/* Fechas especiales (Carnaval): rojo en el calendario + aviso con WhatsApp */
+.d.sp{background:var(--red);color:#fff;font-weight:700}
+.d.sp.on{background:var(--maroon)}.d.sp.in{background:#e98a80}
+.d.sp:disabled{background:#f0c9c4;color:#fff}
+.spl{display:flex;align-items:center;gap:8px;margin:-8px 0 16px;color:var(--red);font-weight:700}
+.spl i{width:14px;height:14px;border-radius:3px;background:var(--red);display:inline-block}
+.spbox{border:2px solid var(--red);background:#fdf0ee;border-radius:8px;padding:18px 20px;margin:10px 0 24px}
+.spbox b{color:var(--red);font:700 1.2rem var(--serif);display:block;margin-bottom:6px}
+.spbox p{margin:0 0 14px}

@@ -14,13 +14,14 @@
   const hasTiers = it => !!(it.tiers && it.tiers.length);
   const left = (it, day) => it.cap - ((S.booked[it.id] || {})[day] || 0);
   const leftRange = (it, a, b) => { let m = it.cap; for (let d = a; d < b; d = A.addDays(d, 1)) m = Math.min(m, left(it, d)); return Math.max(0, m); };
+  const rangeSpecial = (a, b) => { for (let d = a; d < b; d = A.addDays(d, 1)) if (A.isSpecial(d)) return true; return false; };
   const dayFull = d => S.items.every(it => left(it, d) <= 0);
   const status = (cls, html) => { const e = $('#avst'); e.className = 'st ' + cls; e.innerHTML = html; e.hidden = !html; };
 
   // ---- Paso 1: calendario de 2 meses --------------------------------------
   function calendar() {
     const v = S.view, loc = lang(), min = A.today();
-    let h = '';
+    let h = '', anySp = false;
     for (let k = 0; k < 2; k++) {
       const first = new Date(Date.UTC(v.y, v.m + k, 1));
       const days = new Date(Date.UTC(v.y, v.m + k + 1, 0)).getUTCDate();
@@ -33,19 +34,29 @@
       for (let d = 1; d <= days; d++) {
         const s = new Date(Date.UTC(v.y, v.m + k, d)).toISOString().slice(0, 10);
         const cls = s === S.in || s === S.out ? 'on' : S.in && S.out && s > S.in && s < S.out ? 'in' : '';
-        const off = (s < min || dayFull(s)) && s !== S.out;
-        h += `<button type="button" class="d ${cls}" data-d="${s}" ${off ? 'disabled' : ''}>${d}</button>`;
+        const sp = A.isSpecial(s);
+        const off = (s < min || (!sp && dayFull(s))) && s !== S.out;
+        if (sp && s >= min) anySp = true;
+        h += `<button type="button" class="d ${cls}${sp ? ' sp' : ''}" data-d="${s}" ${off ? 'disabled' : ''}${sp ? ` title="${esc(t('carnival'))}"` : ''}>${d}</button>`;
       }
       h += '</div></div>';
     }
     $('#cal').innerHTML = h;
+    $('#spl').hidden = !anySp;
+    $('#spl').innerHTML = `<i></i>${esc(t('carnival'))}`;
     $('#rng').textContent = S.in && S.out ? `${S.in} → ${S.out} · ${A.nightsBetween(S.in, S.out)} ${t('nightsN')}` : '';
   }
 
   // ---- Paso 2: habitaciones disponibles -----------------------------------
   function rooms() {
     const ok = S.in && S.out;
-    $('#s2').hidden = !ok;
+    const sp = ok && rangeSpecial(S.in, S.out);
+    const box = $('#spbox');
+    box.hidden = !sp;
+    if (sp) box.innerHTML = `<b>${esc(t('carnival'))}</b><p>${esc(t('carnivalMsg'))}</p>
+      <a class="btn wa" href="${esc(A.waLink(`${t('carnivalAsk')} ${S.in} → ${S.out}, ${t('guests')}: ${$('#g').value}`))}" target="_blank" rel="noopener">${esc(t('carnivalWa'))}</a>`;
+    $('#s2').hidden = !ok || sp;
+    if (sp) { $('#s3').hidden = true; S.qty = {}; return; }
     if (!ok) { $('#s3').hidden = true; return; }
     const l = lang();
     let any = false;

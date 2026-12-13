@@ -22,6 +22,9 @@ window.CFG = {
 
   hours: { checkin: '7:00 AM – 11:59 PM', breakfast: '', kitchen: '10:00 AM – 8:00 PM', checkout: '' },
 
+  // Fechas especiales (noches, desde/hasta inclusive): salen en ROJO en el calendario
+  // y no se reservan en línea; se atienden por WhatsApp.
+  special: [{ from: '2027-02-04', to: '2027-02-07' }],   // Carnaval de Oruro 2027
   showPrices: false,                      // false = la web NO muestra precios (pone ★ y envía a WhatsApp)
   usdRate: 11.5,                           // regla del hostel: 1 USD = 11,50 Bs (redondeo hacia arriba)
 };

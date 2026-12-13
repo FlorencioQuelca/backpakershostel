@@ -28,8 +28,10 @@
   function initLang(onChange) {
     let saved = null;
     try { saved = localStorage.getItem('lang'); } catch (e) {}
-    const nav = (navigator.language || 'es').slice(0, 2);
-    sel.value = L.includes(saved) ? saved : L.includes(nav) ? nav : 'es';
+    // Idioma del navegador (ej. en-US en Estados Unidos → inglés). Si no lo tenemos → inglés.
+    const nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
+      .map(x => String(x).slice(0, 2).toLowerCase()).find(x => L.includes(x));
+    sel.value = L.includes(saved) ? saved : nav || 'en';
     sel.addEventListener('change', () => {
       try { localStorage.setItem('lang', sel.value); } catch (e) {}
       onChange(sel.value);
@@ -61,6 +63,8 @@
     }
     return [v, c, loc];
   }
+  /** ¿La noche que empieza el día d (YYYY-MM-DD) es una fecha especial (Carnaval)? */
+  const isSpecial = d => (CFG.special || []).some(r => d >= r.from && d <= r.to);
   const fmt = a => new Intl.NumberFormat(a[2], { style: 'currency', currency: a[1], maximumFractionDigits: 0 }).format(a[0]);
   const hidePrices = CFG.showPrices === false;
   const money = (bs, l) => (hidePrices ? '★★★' : fmt(cv(bs, l)));
@@ -116,5 +120,5 @@
   $$('[data-year]').forEach(e => (e.textContent = new Date().getFullYear()));
 
   window.App = { T, $, $$, esc, lang, t, initLang, applyTexts, cv, fmt, money, converted, convHTML, fetchRates,
-    today, addDays, nightsBetween, apiPost, apiGet, waLink, hidePrices };
+    today, addDays, nightsBetween, apiPost, apiGet, waLink, hidePrices, isSpecial };
 })();
