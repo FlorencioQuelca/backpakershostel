@@ -39,6 +39,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Poner versión a CSS/JS (Cloudflare guarda en caché 4 h los archivos viejos)
+        run: |
+          V="${GITHUB_SHA::7}"
+          sed -i -E "s#(assets/(js|css)/[A-Za-z0-9_-]+\.(js|css))\"#\1?v=$V\"#g" public/*.html
+          grep -h -o 'assets/[a-z]*/[a-z0-9_-]*\.[a-z]*?v=[0-9a-f]*' public/*.html | sort -u
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
