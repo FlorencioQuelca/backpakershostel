@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reservar | Oruro Backpackers Hostel B&amp;B</title>
+<meta name="description" content="Reserva directo en Oruro Backpackers Hostel B&amp;B: elige tus fechas, mira la disponibilidad en vivo y solicita tu cama o habitación. Pago en efectivo al llegar.">
+<link rel="canonical" href="https://backpackershosteloruro.com/reservar.html">
+<meta name="theme-color" content="#1F3468">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reservar | Oruro Backpackers Hostel B&amp;B">
+<meta property="og:description" content="Disponibilidad en vivo y reserva directa. Desayuno incluido.">
+<meta property="og:url" content="https://backpackershosteloruro.com/reservar.html">
+<meta property="og:image" content="https://backpackershosteloruro.com/assets/img/brand/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/brand/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/booking.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/booking.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="logo" href="index.html"><img src="assets/img/brand/logo.png" alt="Oruro Backpackers Hostel B&amp;B" width="100" height="46"></a>
+ <a class="back" href="index.html" data-t="back">Volver al inicio</a>
+ <select id="lang" aria-label="Language"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="it">Italiano</option><option value="de">Deutsch</option></select>
+</div><div class="band"></div></header>
+
+<main class="wrap page">
+ <h1 class="page-title" data-t="bookT">Reserva directo</h1>
+ <p class="hi" data-t="cash">Pago solo en efectivo</p>
+
+ <section class="stp" style="border:0">
+  <h2 data-t="stepDates">1. Elige tus fechas</h2>
+  <div id="avst" class="st" role="status" aria-live="polite" hidden></div>
+  <div class="cal" id="cal"></div>
+  <div class="btns"><label class="guests"><span data-t="guests">Personas</span><input type="number" id="g" min="1" max="30" value="2"></label><strong id="rng"></strong></div>
+ </section>
+
+ <section class="stp" id="s2" hidden><h2 data-t="stepRoom"></h2><div id="items"></div><p id="none" class="hi" hidden data-t="none"></p></section>
+
+ <section class="stp" id="s3" hidden><h2 data-t="stepYou"></h2>
+  <div class="sum" id="sum"></div>
+  <form id="f">
+   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <div class="fm">
+    <label><span data-t="name"></span><input name="name" required maxlength="80" autocomplete="name"></label>
+    <label><span data-t="email"></span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <label><span data-t="phone"></span><input name="phone" type="tel" required maxlength="30" autocomplete="tel"></label>
+    <label><span data-t="msg"></span><input name="message" maxlength="500"></label>
+   </div>
+   <p class="hi" data-t="payNote"></p>
+   <div class="btns"><button class="go" type="submit" data-t="confirmMail"></button><button class="btn wa" type="button" id="wa" data-t="sendWa"></button><div id="ok" class="st" role="status" aria-live="polite"></div></div>
+  </form>
+ </section>
+</main>
+
+<noscript><p style="text-align:center;padding:16px">Activa JavaScript para reservar, o escríbenos por WhatsApp: <a href="https://wa.me/59168096194">+591 68096194</a></p></noscript>
+</body>
+</html>

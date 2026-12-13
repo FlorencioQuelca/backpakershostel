@@ -1,0 +1,12 @@
+# Sistema
+.DS_Store
+Thumbs.db
+# Editores
+.vscode/
+.idea/
+# Fotos originales sin optimizar (no subirlas: pesan mucho)
+originales/
+*.heic
+*.HEIC
+# Credenciales de clasp (Apps Script)
+.clasprc.json
